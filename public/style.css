@@ -194,8 +194,36 @@ dialog,
   padding: 20px;
 }
 dialog {
-  max-width: min(420px, 92vw);
-  padding: 28px;
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: hidden;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog h2 {
+  margin: 0;
+  padding: 22px 26px 14px;
+  outline: none;
+}
+.helpText {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 26px 18px;
+  font-size: 15px;
+  mask-image: linear-gradient(#000 calc(100% - 16px), transparent);
+}
+.helpText p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.helpText p:last-child {
+  margin: 0;
 }
 dialog::backdrop {
   background: #1116;
@@ -205,8 +233,22 @@ h2 {
   letter-spacing: -1px;
 }
 dialog button.primary {
+  flex: none;
+  justify-content: center;
+  margin: 14px 26px 20px;
   padding: 12px 23px;
   font-size: 16px;
+}
+@media (max-width: 480px), (max-height: 480px) {
+  dialog h2 {
+    padding: 16px 20px 10px;
+  }
+  .helpText {
+    padding: 0 20px 12px;
+  }
+  dialog button.primary {
+    margin: 10px 20px 14px;
+  }
 }
 #room {
   width: min(760px, 96%);
@@ -465,10 +507,6 @@ canvas {
 }
 dialog a {
   color: inherit;
-}
-dialog {
-  overflow: auto;
-  max-height: 90dvh;
 }
 #exchange #share {
   background: var(--ink);

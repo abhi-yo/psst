@@ -352,45 +352,47 @@
         </button>
       </form>
     </section>
-    <dialog>
-      <h2>How it works</h2>
-      <p>
-        Messages and attachments are encrypted between browsers. For extra
-        assurance, compare this room code with your partner over a separate
-        trusted channel.
-      </p>
-      <code id="code"></code>
-      <p>
-        Each of you can start a private two-minute mission. Get Stranger to type
-        your word or phrase. The first win ends both missions for this chat and
-        reveals only the winning goal. Timeouts stay private.
-      </p>
-      <p>
-        Start chatting to meet one random person. Press Next or Esc to switch.
-        Tap Psst to leave.
-      </p>
-      <p>
-        Use + to share a photo, play chess, draw or watch together.
-      </p>
-      <p>
-        We don’t save chats. The other person can still record or screenshot
-        what you share. Keep personal details private.
-      </p>
-      <p>
-        Photos stay hidden until you tap. If you’re under 18, don’t open photos
-        from strangers.
-      </p>
-      <p>
-        Reveal country uses an IP-based estimate. VPNs can change the result.
-        <a href="https://db-ip.com/" target="_blank" rel="noreferrer"
-          >IP Geolocation by DB-IP</a
-        >
-      </p>
-      <p>
-        <a href="/notices.txt" target="_blank" rel="noopener noreferrer"
-          >Third-party notices</a
-        >
-      </p>
+    <dialog aria-labelledby="helpTitle">
+      <h2 id="helpTitle" tabindex="-1" autofocus>How it works</h2>
+      <div class="helpText">
+        <p>
+          Messages and attachments are encrypted between browsers. For extra
+          assurance, compare this room code with your partner over a separate
+          trusted channel.
+        </p>
+        <code id="code"></code>
+        <p>
+          Each of you can start a private two-minute mission. Get Stranger to type
+          your word or phrase. The first win ends both missions for this chat and
+          reveals only the winning goal. Timeouts stay private.
+        </p>
+        <p>
+          Start chatting to meet one random person. Press Next or Esc to switch.
+          Tap Psst to leave.
+        </p>
+        <p>
+          Use + to share a photo, play chess, draw or watch together.
+        </p>
+        <p>
+          We don’t save chats. The other person can still record or screenshot
+          what you share. Keep personal details private.
+        </p>
+        <p>
+          Photos stay hidden until you tap. If you’re under 18, don’t open photos
+          from strangers.
+        </p>
+        <p>
+          Reveal country uses an IP-based estimate. VPNs can change the result.
+          <a href="https://db-ip.com/" target="_blank" rel="noreferrer"
+            >IP Geolocation by DB-IP</a
+          >
+        </p>
+        <p>
+          <a href="/notices.txt" target="_blank" rel="noopener noreferrer"
+            >Third-party notices</a
+          >
+        </p>
+      </div>
       <button class="primary">Got it</button>
     </dialog>
     <div id="notice" role="status" hidden></div>

@@ -12,6 +12,8 @@ const out = 'pages/out'
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 cpSync('dist', out, { recursive: true })
+// This relay uses DB-IP, so keep the credit that the Workers build replaces.
+cpSync('public/index.html', out + '/index.html')
 
 // Apply security headers to static assets at the CDN edge so CSS/JS/font
 // requests bypass the Pages Function completely.
