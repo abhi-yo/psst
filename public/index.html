@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, interactive-widget=resizes-content"
+    />
+    <title>Psst — Anonymous chat</title>
+    <meta name="description" content="Talk to a stranger. No names, no accounts, no history. End-to-end encrypted." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Psst" />
+    <meta property="og:title" content="Psst — Talk to a stranger" />
+    <meta property="og:description" content="No names, no accounts, no history. End-to-end encrypted." />
+    <meta property="og:image" content="https://psssst.pages.dev/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Psst: two cartoon characters, one whispering psst to the other, next to the words Talk to a stranger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button id="home" aria-label="Psst home">
+        <svg viewBox="0 0 44 40" class="logo">
+          <path
+            fill="currentColor"
+            d="M21 1C9 1 1 8 1 19c0 6 3 10 8 14l-2 6 11-3C31 38 42 31 42 19S33 1 21 1Z"
+          />
+          <g fill="var(--bg)">
+            <ellipse cx="17" cy="18" rx="2.5" ry="5" />
+            <ellipse cx="27" cy="18" rx="2.5" ry="5" />
+          </g></svg
+        >Psst
+      </button>
+      <div id="online"><i></i><span>Connecting</span></div>
+      <div class="languages">
+        <button id="language" aria-haspopup="menu" aria-controls="languageMenu"
+          aria-expanded="false" aria-labelledby="languageTitle currentLanguage">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4" ry="10" />
+          <path d="M2 12h20" />
+        </svg>
+          <span id="currentLanguage">English</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <section id="languagePanel" hidden>
+          <strong id="languageTitle">Language</strong>
+          <div id="languageMenu" role="menu" aria-labelledby="languageTitle">
+            <button role="menuitemradio" tabindex="-1" lang="en">English</button>
+            <button role="menuitemradio" tabindex="-1" lang="es">Español</button>
+            <button role="menuitemradio" tabindex="-1" lang="hi">हिन्दी</button>
+            <button role="menuitemradio" tabindex="-1" lang="fr">Français</button>
+            <button role="menuitemradio" tabindex="-1" lang="pt">Português</button>
+            <button role="menuitemradio" tabindex="-1" lang="zh-Hans">简体中文</button>
+            <button role="menuitemradio" tabindex="-1" lang="de">Deutsch</button>
+            <button role="menuitemradio" tabindex="-1" lang="ja">日本語</button>
+            <button role="menuitemradio" tabindex="-1" lang="ar">العربية</button>
+            <button role="menuitemradio" tabindex="-1" lang="id">Bahasa Indonesia</button>
+            <button role="menuitemradio" tabindex="-1" lang="ru">Русский</button>
+            <button role="menuitemradio" tabindex="-1" lang="bn">বাংলা</button>
+          </div>
+        </section>
+      </div>
+      <button id="help" aria-label="How it works">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <path d="M9.3 9a2.8 2.8 0 1 1 4.1 2.5Q12 12 12 13.5M12 17v.1" />
+        </svg>
+      </button>
+    </header>
+    <main id="entry">
+      <svg class="friends" viewBox="0 0 400 230" aria-hidden="true">
+        <g fill="currentColor" opacity=".09">
+          <ellipse cx="119" cy="209" rx="93" ry="7" />
+          <ellipse cx="282" cy="209" rx="89" ry="7" />
+        </g>
+        <g
+          stroke="currentColor"
+          stroke-width="4"
+          fill="none"
+          stroke-linecap="round"
+        >
+          <path d="M32 105l-16-7m28-8L34 75m323 22 15-10m-9 25 18-2" />
+        </g>
+        <g fill="#191917">
+          <ellipse
+            cx="93"
+            cy="201"
+            rx="17"
+            ry="9"
+            transform="rotate(-14 93 201)"
+          />
+          <ellipse
+            cx="157"
+            cy="201"
+            rx="17"
+            ry="9"
+            transform="rotate(14 157 201)"
+          />
+          <ellipse
+            cx="251"
+            cy="201"
+            rx="16"
+            ry="9"
+            transform="rotate(-14 251 201)"
+          />
+          <ellipse
+            cx="315"
+            cy="201"
+            rx="16"
+            ry="9"
+            transform="rotate(14 315 201)"
+          />
+        </g>
+        <g class="left">
+          <path
+            fill="#ff704e"
+            d="M56 125C41 94 70 69 97 77C112 46 158 52 167 84C198 79 215 110 201 135C230 158 205 195 178 189C165 211 134 210 120 194C101 213 69 205 66 185C31 190 21 141 56 125Z"
+          />
+          <g transform="rotate(-9 137 125)">
+            <g fill="#fffdf6">
+              <ellipse cx="119" cy="120" rx="15" ry="21" />
+              <ellipse cx="153" cy="120" rx="15" ry="21" />
+            </g>
+            <g fill="#191917">
+              <ellipse cx="125" cy="121" rx="8" ry="13" />
+              <ellipse cx="159" cy="121" rx="8" ry="13" />
+            </g>
+            <path
+              d="M126 151q10 15 21 0"
+              fill="none"
+              stroke="#191917"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </g>
+        </g>
+        <g class="right">
+          <path
+            fill="#a399ff"
+            d="M212 163C218 124 232 53 271 48C315 42 346 115 359 159Q373 205 301 201L254 200Q203 199 212 163Z"
+          />
+          <g transform="rotate(8 269 123)">
+            <g fill="#fffdf6">
+              <ellipse cx="251" cy="117" rx="15" ry="21" />
+              <ellipse cx="285" cy="117" rx="15" ry="21" />
+            </g>
+            <g fill="#191917">
+              <ellipse cx="245" cy="118" rx="8" ry="13" />
+              <ellipse cx="279" cy="118" rx="8" ry="13" />
+            </g>
+            <path
+              d="M258 148q10 12 20 0"
+              fill="none"
+              stroke="#191917"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+          </g>
+        </g>
+        <g transform="rotate(-7 198 32)">
+          <path
+            fill="currentColor"
+            d="M198 4c-26 0-40 11-40 27 0 11 8 19 23 24l-4 14 19-12c26 1 43-10 43-27 0-15-16-26-41-26Z"
+          />
+          <g fill="var(--bg)">
+            <circle cx="183" cy="31" r="4.5" />
+            <circle cx="198" cy="31" r="4.5" />
+            <circle cx="213" cy="31" r="4.5" />
+          </g>
+        </g>
+      </svg>
+      <h1>Talk to a stranger</h1>
+      <p id="sub">One-on-one chat. No names, no history.</p>
+      <button class="primary" id="start">
+        <span>Start chatting</span
+        ><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+      </button>
+    </main>
+    <footer>
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="3" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg
+      ><span>18+ ·</span>
+      <span>Chats disappear when you leave</span>
+    </footer>
+    <svg width="0" height="0" aria-hidden="true" class="spy-defs">
+      <symbol id="spy" viewBox="0 0 100 78">
+        <ellipse
+          cx="50"
+          cy="72"
+          rx="35"
+          ry="3"
+          fill="currentColor"
+          opacity=".1"
+        />
+        <g fill="#18171f">
+          <ellipse
+            cx="35"
+            cy="69"
+            rx="8"
+            ry="4"
+            transform="rotate(-12 35 69)"
+          />
+          <ellipse cx="66" cy="69" rx="8" ry="4" transform="rotate(12 66 69)" />
+        </g>
+        <path
+          d="M15 52C16 37 28 8 49 8S81 32 85 51Q91 69 53 68C27 69 10 68 15 52"
+          fill="var(--suit,#aaa0ff)"
+        />
+        <g transform="rotate(-5 50 39)">
+          <path
+            fill="#1c1b26"
+            d="M15 33Q22 35 26 32Q35 26 49 31Q64 26 73 32L85 33L77 42Q73 56 57 48Q50 41 43 48Q27 56 22 41Z"
+          />
+          <g fill="#fffdf8">
+            <ellipse cx="37" cy="39" rx="6.7" ry="8.4" />
+            <ellipse cx="62" cy="39" rx="6.7" ry="8.4" />
+          </g>
+          <g fill="#18171f">
+            <ellipse cx="39" cy="40" rx="3.3" ry="5" />
+            <ellipse cx="64" cy="40" rx="3.3" ry="5" />
+          </g>
+          <path
+            d="M46 55q5 5 10-1"
+            stroke="#18171f"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </g>
+        <path fill="#fe855f" d="M14 13q1 8 8 9-7 1-8 9-2-8-9-9 7-1 9-9Z" />
+        <path
+          fill="currentColor"
+          d="M82 4q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8Z M91 22l2 4 4 1-4 1-2 4-1-4-4-1 4-1Z"
+        />
+      </symbol>
+    </svg>
+    <template id="icebreaker">
+      <section class="icebreaker">
+        <button class="skip" aria-label="Dismiss Secret Mission">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M6 18 18 6" />
+          </svg>
+        </button>
+        <svg class="mascot" aria-hidden="true"><use href="#spy" /></svg>
+        <strong>Secret Mission</strong>
+        <p>
+          Get Stranger to say a secret word in two minutes. They’ll only find
+          out if you win.
+        </p>
+        <button class="invite">
+          Start mission
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7" />
+          </svg>
+        </button>
+      </section>
+    </template>
+    <template id="victory">
+      <section class="missionWin" role="status">
+        <svg class="mascot" aria-hidden="true"><use href="#spy" /></svg>
+        <strong></strong>
+        <span></span>
+      </section>
+    </template>
+    <section hidden id="room">
+      <div class="bar">
+        <i></i
+        ><strong>Stranger<span id="country" aria-live="polite"></span></strong
+        ><button
+          id="privacy"
+          aria-label="Encrypted chat details"
+          title="Encrypted chat details"
+        >
+          <svg viewBox="0 0 24 24">
+            <rect x="5" y="10" width="14" height="11" rx="3" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+          </svg></button
+        ><button id="next">Next <kbd>Esc</kbd></button>
+      </div>
+      <aside id="mission" hidden>
+        <svg class="mascot" aria-hidden="true"><use href="#spy" /></svg>
+        <button
+          id="missionToggle"
+          aria-expanded="true"
+          aria-controls="objectives missionActions"
+        >
+          <svg class="secretIcon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="10" width="15" height="11" rx="3" />
+            <path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2" />
+          </svg>
+          <strong></strong><span class="privacy">Only you</span>
+          <span id="countdown"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" opacity=".2" />
+              <circle
+                id="progress"
+                cx="10"
+                cy="10"
+                r="8"
+                pathLength="120"
+                stroke-dasharray="120"
+                transform="rotate(-90 10 10)"
+              /></svg
+            ><time></time
+          ></span>
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 15 6-6 6 6" />
+          </svg>
+        </button>
+        <div id="objectives" aria-live="polite"></div>
+        <div id="missionActions"></div>
+      </aside>
+      <div id="exchange" hidden>
+        <strong role="status"></strong>
+        <p>
+          Both countries are estimated from IP addresses and shared only if you
+          both agree.
+        </p>
+        <div>
+          <button id="dismiss"></button>
+          <button id="share"></button>
+        </div>
+      </div>
+      <div id="activity" hidden>
+        <div class="bar"><strong></strong><button id="end">End</button></div>
+        <div id="panel"></div>
+      </div>
+      <div id="log" role="log"></div>
+      <small id="typing"></small>
+      <div id="picker" hidden role="group" aria-label="React to message"></div>
+      <div id="extras" hidden></div>
+      <form autocomplete="off">
+        <button type="button" id="plus" aria-label="Activities and attachments">
+          +</button
+        ><input
+          id="message" dir="auto"
+          spellcheck="false"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="Type a message…"
+          aria-label="Message"
+          autocomplete="off"
+          maxlength="2000"
+        /><button class="primary" aria-label="Send">
+          <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+        </button>
+      </form>
+    </section>
+    <dialog>
+      <h2>How it works</h2>
+      <p>
+        Messages and attachments are encrypted between browsers. For extra
+        assurance, compare this room code with your partner over a separate
+        trusted channel.
+      </p>
+      <code id="code"></code>
+      <p>
+        Each of you can start a private two-minute mission. Get Stranger to type
+        your word or phrase. The first win ends both missions for this chat and
+        reveals only the winning goal. Timeouts stay private.
+      </p>
+      <p>
+        Start chatting to meet one random person. Press Next or Esc to switch.
+        Tap Psst to leave.
+      </p>
+      <p>
+        Use + to share a photo, play chess, draw or watch together.
+      </p>
+      <p>
+        We don’t save chats. The other person can still record or screenshot
+        what you share. Keep personal details private.
+      </p>
+      <p>
+        Reveal country uses an IP-based estimate. VPNs can change the result.
+        <a href="https://db-ip.com/" target="_blank" rel="noreferrer"
+          >IP Geolocation by DB-IP</a
+        >
+      </p>
+      <p>
+        <a href="/notices.txt" target="_blank" rel="noopener noreferrer"
+          >Third-party notices</a
+        >
+      </p>
+      <button class="primary">Got it</button>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

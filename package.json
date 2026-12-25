@@ -1,0 +1,28 @@
+{
+  "name": "psst",
+  "version": "1.0.0",
+  "description": "Ephemeral one-on-one chat over WebSockets",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "build": "node build-assets.js",
+    "deploy": "npx --yes wrangler@4.173.1 deploy",
+    "cf:dev": "npx --yes wrangler@4.173.1 dev --local",
+    "cf:check": "npx --yes wrangler@4.173.1 deploy --dry-run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "chess.js": "^1.4.0",
+    "mmdb-lib": "^3.0.5",
+    "ws": "^8.23.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "private": true
+}
