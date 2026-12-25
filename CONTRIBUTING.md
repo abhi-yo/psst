@@ -9,8 +9,8 @@ Requires **Node.js 22+** (`22.19+` if building/testing Cloudflare Workers).
 The default branch is **`main`**.
 
 ```bash
-git clone https://github.com/abhi-yo/psst-chat.git
-cd psst-chat
+git clone https://github.com/abhi-yo/psst.git
+cd psst
 npm ci
 npm test
 npm start

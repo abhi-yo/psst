@@ -36,8 +36,8 @@
 Requires **Node.js 22+** (`22.19+` for Cloudflare Workers builds).
 
 ```bash
-git clone https://github.com/abhi-yo/psst-chat.git
-cd psst-chat
+git clone https://github.com/abhi-yo/psst.git
+cd psst
 npm ci
 npm test
 npm start
