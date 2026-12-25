@@ -73,6 +73,7 @@ LOCAL_WORKER_TEST_PORT=8787 npm test
    - Before the first deploy, store the relay's exact HTTPS origin as a secret (without it, chat returns `502`):
      ```bash
      cd pages && npx wrangler pages secret put BACKEND_ORIGIN --project-name=psssst
+     npx wrangler pages secret put RELAY_KEY --project-name=psssst   # e.g. openssl rand -hex 32
      ```
    - Build & deploy (from the repo root):
      ```bash
@@ -82,7 +83,7 @@ LOCAL_WORKER_TEST_PORT=8787 npm test
      ```
    - Enable **Web Analytics** under **Workers & Pages → `psssst` → Metrics**, then redeploy once so Cloudflare injects the beacon.
 
-> **Proxy caveat:** When WebSockets proxy through Pages, ServerOS sees Cloudflare's edge PoP IP rather than the visitor's direct IP, which can occasionally affect country reveal.
+> **Relay key:** Pages hides the visitor's address behind Cloudflare's shared IPs. Set the same `RELAY_KEY` on Pages and ServerOS so the relay gets the real address for connection limits and country reveal, and refuses chat sockets that skip Pages. Set it on Pages first. Without it, use `MAX_PER_IP=0`.
 
 ### Standalone Node.js
 
@@ -98,6 +99,7 @@ Run a single replica behind a TLS reverse proxy (pools are in-memory and not sha
 | `SERVEROS_CADDY` | — | Set to `1` on ServerOS host Caddy setups (replaces `TRUSTED_PROXY_IP`). |
 | `MAX_ONLINE` | `500` | Concurrent socket cap (returns HTTP `503` when full). |
 | `MAX_PER_IP` | `20` | Concurrent sockets per trusted client IP (returns HTTP `429`; `0` disables). |
+| `RELAY_KEY` | — | Shared secret (32+ characters) with the Pages proxy. Chat sockets without it get HTTP `403`. |
 
 Probe `GET /healthz` (`200 ok`), preserve `Host` and `Origin`, forward WSS upgrades, block direct backend access, and disable request logging, payload tracing, and crash dumps across your hosting stack.
 

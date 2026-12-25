@@ -217,7 +217,7 @@ test('independent missions expire privately, first win locks the room', (t) => {
   assert(!matches('tomatoes', 'tomato'))
   endMissions(room)
 })
-import { countryFor, dockerGateway } from './country.js'
+import { countryFor, dockerGateway, limitKey } from './country.js'
 test('country lookup ignores untrusted headers and handles unknown addresses', () => {
   const req = (ip) => ({
     socket: { remoteAddress: ip },
@@ -426,4 +426,62 @@ test('Pages proxy needs an HTTPS BACKEND_ORIGIN', async (t) => {
   assert.deepEqual(seen, [])
   assert.equal((await probe('https://relay.example.com/')).status, 200)
   assert.deepEqual(seen, ['https://relay.example.com/healthz'])
+})
+
+test('Pages proxy sends the visitor address only with a relay key', async (t) => {
+  const { onRequest } = await import('./pages/functions/[[path]].js')
+  let sent
+  t.mock.method(globalThis, 'fetch', async (url, { headers }) => {
+    sent = headers
+    return new Response('', { status: 429 })
+  })
+  const open = (RELAY_KEY) =>
+    onRequest({
+      request: new Request('https://chat.example.com/', {
+        headers: {
+          Upgrade: 'websocket',
+          Origin: 'https://chat.example.com',
+          'CF-Connecting-IP': '8.8.8.8',
+          'X-Psst-IP': '1.1.1.1',
+        },
+      }),
+      env: { BACKEND_ORIGIN: 'https://relay.example.com', RELAY_KEY },
+    })
+  assert.equal((await open('k')).status, 429)
+  assert.equal(sent['X-Psst-IP'], '8.8.8.8')
+  assert.equal(sent['X-Psst-Key'], 'k')
+  await open(undefined)
+  assert.equal('X-Psst-IP' in sent, false)
+})
+
+test('relay key limits each visitor and refuses direct sockets', { timeout: 6000 }, async (t) => {
+  assert.equal(limitKey('2001:db8:0:1::5'), limitKey('2001:0db8::1:ffff:0:0:9'))
+  assert.notEqual(limitKey('2001:db8:0:1::5'), limitKey('2001:db8:0:2::5'))
+  assert.equal(limitKey('8.8.8.8'), '8.8.8.8')
+  assert.equal(limitKey(null), null)
+  const key = 'k'.repeat(32)
+  const server = spawn(process.execPath, ['server.js'], {
+    env: { ...process.env, NODE_ENV: 'test', PUBLIC_ORIGIN: '', HOST: '127.0.0.1', PORT: 0, RELAY_KEY: key, MAX_PER_IP: '2' },
+  })
+  t.after(() => server.kill())
+  const port = String((await once(server.stdout, 'data'))[0]).trim().split(' ').pop()
+  const open = (headers) =>
+    new Promise((resolve) => {
+      const ws = new WebSocket('ws://127.0.0.1:' + port, { origin: 'http://127.0.0.1:' + port, headers })
+      t.after(() => ws.terminate())
+      ws.on('error', () => {})
+      ws.on('open', () => resolve(101))
+      ws.on('unexpected-response', (_, res) => resolve(res.statusCode))
+    })
+  const via = (ip) => open({ 'X-Psst-Key': key, 'X-Psst-IP': ip })
+  assert.equal(await open({}), 403)
+  assert.equal(await open({ 'X-Psst-Key': 'wrong', 'X-Psst-IP': '8.8.8.8' }), 403)
+  assert.equal(await via(''), 403)
+  assert.equal(await via('8.8.8.8'), 101)
+  assert.equal(await via('8.8.8.8'), 101)
+  assert.equal(await via('8.8.8.8'), 429)
+  assert.equal(await via('1.1.1.1'), 101)
+  assert.equal(await via('2001:db8::1'), 101)
+  assert.equal(await via('2001:db8::2'), 101)
+  assert.equal(await via('2001:db8::3'), 429)
 })

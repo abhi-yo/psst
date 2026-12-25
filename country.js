@@ -35,8 +35,21 @@ export function clientIP(req, proxy, requireProxy = false, caddy = false) {
   return isIP(address) ? address : null
 }
 
+// One person usually controls a whole IPv6 /64, so count it as one address.
+export function limitKey(ip) {
+  if (isIP(ip) !== 6) return ip
+  const [head, tail] = ip.split('::').map((part) => part.split(':').filter(Boolean))
+  const groups = tail
+    ? [...head, ...Array(Math.max(0, 8 - head.length - tail.length)).fill('0'), ...tail]
+    : head
+  return groups.slice(0, 4).map((group) => parseInt(group, 16).toString(16)).join(':')
+}
+
 export function countryFor(req, proxy, requireProxy = false, caddy = false) {
-  const address = clientIP(req, proxy, requireProxy, caddy)
+  return countryOf(clientIP(req, proxy, requireProxy, caddy))
+}
+
+export function countryOf(address) {
   if (!address) return null
   const code = db.get(address)?.country?.iso_code
   return /^[A-Z]{2}$/.test(code) && !['ZZ', 'XX'].includes(code) ? code : null

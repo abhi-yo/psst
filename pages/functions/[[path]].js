@@ -32,6 +32,11 @@ export async function onRequest({ request, env }) {
         headers: {
           Upgrade: 'websocket',
           Origin: backend,
+          // Lets the relay limit connections per visitor, not per Cloudflare edge.
+          ...(env.RELAY_KEY && {
+            'X-Psst-Key': env.RELAY_KEY,
+            'X-Psst-IP': request.headers.get('CF-Connecting-IP') ?? '',
+          }),
         },
       })
     } catch {
@@ -40,7 +45,7 @@ export async function onRequest({ request, env }) {
     const upstreamWs = upstream.webSocket
     if (upstream.status !== 101 || !upstreamWs)
       return new Response('Upstream unavailable', {
-        status: upstream.status === 503 ? 503 : 502,
+        status: [429, 503].includes(upstream.status) ? upstream.status : 502,
       })
     upstreamWs.accept()
     const [client, server] = Object.values(new WebSocketPair())

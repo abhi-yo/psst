@@ -1,8 +1,9 @@
 import { createPool } from './pool.js'
-import { clientIP, countryFor, dockerGateway } from './country.js'
+import { clientIP, countryOf, dockerGateway, limitKey } from './country.js'
 import { securityHeaders } from './headers.js'
 import http from 'node:http'
 import { isIP } from 'node:net'
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 const { connect, online } = createPool()
 import { WebSocketServer } from 'ws'
@@ -87,6 +88,19 @@ if (!Number.isInteger(maxOnline) || maxOnline < 2)
 const maxPerIp = Number(process.env.MAX_PER_IP ?? 20)
 if (!Number.isInteger(maxPerIp) || maxPerIp < 0)
   throw Error('MAX_PER_IP must be a non-negative integer')
+// Shared with the Pages proxy. When set, chat sockets must carry it, and only
+// then is the visitor address the proxy reports trusted.
+const relayKey = process.env.RELAY_KEY
+if (relayKey !== undefined && relayKey.length < 32)
+  throw Error('RELAY_KEY must be at least 32 characters')
+const digest = (value) => createHash('sha256').update(value).digest()
+const fromRelay = (req) =>
+  timingSafeEqual(digest(req.headers['x-psst-key'] ?? ''), digest(relayKey))
+const visitorIP = (req) => {
+  if (!relayKey) return clientIP(req, proxy, !!origin, caddy)
+  const ip = req.headers['x-psst-ip']
+  return isIP(ip) ? ip : null
+}
 const ipCounts = new Map()
 const trackIp = (ip, delta) => {
   if (!ip) return
@@ -101,9 +115,11 @@ const sockets = new WebSocketServer({
   verifyClient: ({ origin: reqOrigin, req }, cb) => {
     if (!reqOrigin || reqOrigin !== allowedOrigin(req) || req.url !== '/')
       return cb(false, 403, 'Forbidden')
+    if (relayKey && (!fromRelay(req) || !visitorIP(req)))
+      return cb(false, 403, 'Forbidden')
     if (online.size >= maxOnline) return cb(false, 503, 'Server full')
     if (maxPerIp > 0) {
-      const ip = clientIP(req, proxy, !!origin, caddy)
+      const ip = limitKey(visitorIP(req))
       if (ip && (ipCounts.get(ip) || 0) >= maxPerIp)
         return cb(false, 429, 'Too many connections')
     }
@@ -111,15 +127,13 @@ const sockets = new WebSocketServer({
   },
 })
 sockets.on('connection', (s, req) => {
-  const ip = clientIP(req, proxy, !!origin, caddy)
+  const address = visitorIP(req)
+  const ip = limitKey(address)
   if (online.size >= maxOnline || (maxPerIp > 0 && ip && (ipCounts.get(ip) || 0) >= maxPerIp)) {
     return s.close(1013, 'Try again later')
   }
   trackIp(ip, 1)
-  const client = connect(
-    s,
-    countryFor(req, proxy, !!origin, caddy),
-  )
+  const client = connect(s, countryOf(address))
   s.on('pong', () => {
     s.alive = true
   })

@@ -459,6 +459,7 @@ async function receive(socket, data) {
   )
     extras.receive(m)
 }
+let failures = 0
 function connect() {
   if (!window.isSecureContext || !crypto.subtle) {
     $('#start').disabled = true
@@ -479,10 +480,13 @@ function connect() {
     state(wanted ? 'waiting' : 'idle', 'Connection lost. Reconnecting…')
     localize($('#online span'), 'Offline')
     $('#online').classList.add('off')
-    retry = setTimeout(connect, 1500)
+    // Back off with jitter so a full or restarting relay isn't hammered.
+    const wait = Math.min(30000, 1500 * 2 ** failures++)
+    retry = setTimeout(connect, wait * (0.75 + Math.random() / 2))
   }
   let incoming = Promise.resolve()
   socket.onmessage = ({ data }) => {
+    failures = 0
     if (data === 'ping') {
       if (socket === ws && socket.readyState === 1) socket.send('pong')
       return
